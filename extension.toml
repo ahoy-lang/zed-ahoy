@@ -11,7 +11,7 @@ repository = "https://github.com/ahoy-lang/zed-ahoy"
 # always matches the compiler sources. For a published extension, replace this
 # with the GitHub repository and a pushed, pinned revision.
 repository = "file:///home/lee/Documents/ahoy-lang/tree-sitter-ahoy"
-rev = "92339085d0a61252e0fd9ade140d48d96e067369"
+rev = "86dcbbcc993e5d2bb9d62fe308da47e3887a3eb3"
 
 [language_servers.ahoy-lsp]
 name = "Ahoy Language Server"
