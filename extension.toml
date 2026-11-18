@@ -7,8 +7,11 @@ description = "Ahoy language support for Zed with LSP"
 repository = "https://github.com/ahoy-lang/zed-ahoy"
 
 [grammars.ahoy]
-repository = "https://github.com/ahoy-lang/tree-sitter-ahoy"
-commit = "master"
+# Local development: use the grammar checkout in this workspace so highlighting
+# always matches the compiler sources. For a published extension, replace this
+# with the GitHub repository and a pushed, pinned revision.
+repository = "file:///home/lee/Documents/ahoy-lang/tree-sitter-ahoy"
+rev = "236a49a8ce506f55199a4ebb3082f77bac049555"
 
 [language_servers.ahoy-lsp]
 name = "Ahoy Language Server"

@@ -42,11 +42,6 @@ if [ ! -d "languages/ahoy" ]; then
     exit 1
 fi
 
-if [ ! -f "grammars/ahoy.wasm" ]; then
-    echo "   ✗ ERROR: grammars/ahoy.wasm not found!"
-    exit 1
-fi
-
 echo "   ✓ Extension structure valid"
 echo ""
 

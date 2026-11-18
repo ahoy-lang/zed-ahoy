@@ -8,12 +8,14 @@ echo ""
 
 cd "$(dirname "$0")"
 
-# Always sync the latest grammar for dev builds
+# Never copy the grammar into grammars/ ourselves: Zed requires that directory
+# to be a git clone of the repository named in extension.toml. A plain copy (or
+# a checkout whose origin is GitHub) makes the extension fail with
+# "grammar directory already exists, but is not a git clone of ...".
 if [ "$MODE" = "dev" ]; then
-    echo "1. Syncing tree-sitter-ahoy grammar to grammars/ahoy..."
-    rsync -av --exclude='.git' --exclude='node_modules' --exclude='target' --exclude='build' \
-      ../tree-sitter-ahoy/ grammars/ahoy/
-    echo "   ✓ Grammar synced"
+    echo "1. Removing stale grammar checkout so Zed clones the pinned revision..."
+    rm -rf grammars
+    echo "   ✓ Ready for Zed to clone"
     echo ""
 fi
 
@@ -39,7 +41,7 @@ if [ "$MODE" = "dev" ]; then
     
     echo "=== Development Build Complete ==="
     echo ""
-    echo "Using local grammar from grammars/ahoy/"
+    echo "Zed will clone the grammar from the revision pinned in extension.toml"
     echo "Restart Zed to reload: pkill -9 zed && zed"
 else
     echo "=== Production Build Complete ==="

@@ -3,3 +3,5 @@
 *.tar.gz
 .DS_Store
 grammars/ahoy/
+grammars/*.c
+grammars/*.wasm

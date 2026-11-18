@@ -214,3 +214,30 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 ## License
 
 MIT
+
+## Grammar / highlighting changes
+
+Zed compiles the tree-sitter grammar once and then keeps using that compiled
+copy. A grammar or query change does **not** hot-reload, and one invalid
+query file (for example a reference to a removed node type) can make the whole
+highlight query fail with no visible error.
+
+Use this after editing `grammar.js` or any `.scm` query:
+
+```bash
+./sync_grammar.sh
+```
+
+It regenerates the parser, validates every query, commits the grammar, pins
+that revision in `extension.toml`, removes the stale `grammars/` checkout,
+clears Zed's compiled-grammar cache, and rebuilds the extension. Restart Zed
+afterwards.
+
+Do not copy `tree-sitter-ahoy/` into `zed-ahoy/grammars/ahoy` by hand. Zed
+requires that directory to be a git clone of the repository named in
+`extension.toml`; a plain copy makes Zed log
+`grammar directory ... already exists, but is not a git clone of ...` and the
+language never loads (so no highlighting appears at all).
+
+For a published extension, replace the `file://` grammar repository in
+`extension.toml` with the GitHub URL and push the pinned revision.
