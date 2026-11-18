@@ -52,19 +52,13 @@ open(p, "w").write(s)
 PY
 )
 
-echo "→ Clearing the stale grammar checkout..."
-# Zed requires grammars/ahoy to be a git clone of the repository named in
-# extension.toml. Copying the working tree there (or leaving a clone whose
-# origin is GitHub) makes Zed refuse to build the grammar entirely.
-rm -rf "$here/grammars"
-
 echo "→ Syncing language queries used by Zed..."
 for q in highlights outline brackets folds indents locals; do
   cp "$grammar_dir/queries/$q.scm" "$here/languages/ahoy/$q.scm"
 done
 
 echo "→ Clearing Zed's compiled grammar cache..."
-rm -rf "$cache_root" "$here/grammars"
+rm -rf "$cache_root"
 
 echo "→ Building extension..."
 "$here/build.sh" dev

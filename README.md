@@ -229,8 +229,8 @@ Use this after editing `grammar.js` or any `.scm` query:
 ```
 
 It regenerates the parser, validates every query, commits the grammar, pins
-that revision in `extension.toml`, removes the stale `grammars/` checkout,
-clears Zed's compiled-grammar cache, and rebuilds the extension. Restart Zed
+that revision in `extension.toml`, prepares a valid `grammars/ahoy` git
+checkout, builds `grammars/ahoy.wasm`, and rebuilds the extension. Restart Zed
 afterwards.
 
 Do not copy `tree-sitter-ahoy/` into `zed-ahoy/grammars/ahoy` by hand. Zed
