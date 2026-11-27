@@ -15,6 +15,25 @@ This extension adds support for the Ahoy programming language to the [Zed editor
 - **Code Folding**: Fold functions, loops, conditionals, and other blocks
 - **Bracket Matching**: Automatic bracket, brace, and parenthesis matching
 - **Indentation**: Smart indentation support
+- **Formatting**: `editor:format` / `Alt+Shift+F` formats the document with the same formatter as `ahoy-bin -format`
+
+## Formatting
+
+With `ahoy-lsp` available in `PATH`, run Zed's `editor:format` command
+(`Alt+Shift+F` by default) on a `.ahoy` buffer. It returns a full-document
+edit produced by the shared Ahoy formatter, so it is identical to running:
+
+```bash
+ahoy-bin -f file.ahoy -format
+```
+
+The LSP advertises `documentFormattingProvider`, and the extension automatically
+starts it for Ahoy files. If the command does nothing, confirm the buffer's
+language is **Ahoy** and that the log does not show a query or LSP error:
+
+```bash
+tail -f ~/.local/share/zed/logs/Zed.log | grep -i ahoy
+```
 
 ## Quick Installation
 
@@ -141,6 +160,25 @@ This file contains examples of:
    ```
 
 See `LSP_DEBUG.md` for comprehensive troubleshooting guide.
+
+### No syntax highlighting
+
+Highlighting is disabled entirely if one query references a node the grammar no
+longer has; Zed logs:
+
+```text
+Error loading highlights query
+    Query error at ...: Invalid node type ...
+```
+
+Regenerate and re-pin the grammar, then restart Zed:
+
+```bash
+cd zed-ahoy
+./sync_grammar.sh
+```
+
+The script validates every query before installing it.
 
 ### Syntax highlighting works but no LSP
 

@@ -53,8 +53,19 @@ PY
 )
 
 echo "→ Syncing language queries used by Zed..."
-for q in highlights outline brackets folds indents locals; do
-  cp "$grammar_dir/queries/$q.scm" "$here/languages/ahoy/$q.scm"
+for q in highlights outline brackets folds indents locals injections tags; do
+  if [ -f "$grammar_dir/queries/$q.scm" ]; then
+    cp "$grammar_dir/queries/$q.scm" "$here/languages/ahoy/$q.scm"
+  fi
+done
+
+echo "→ Validating the queries Zed will load..."
+for q in "$here"/languages/ahoy/*.scm; do
+  TREE_SITTER_LIBDIR="$tmp" tree-sitter query "$q" "$grammar_dir/test_outline.ahoy" >/dev/null 2>&1 || {
+    echo "✗ invalid Zed query: $q" >&2
+    TREE_SITTER_LIBDIR="$tmp" tree-sitter query "$q" "$grammar_dir/test_outline.ahoy" >&2 || true
+    exit 1
+  }
 done
 
 echo "→ Clearing Zed's compiled grammar cache..."

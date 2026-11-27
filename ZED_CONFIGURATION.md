@@ -67,6 +67,32 @@ You can pass initialization options and settings to the language server:
 }
 ```
 
+## Formatting
+
+`ahoy-lsp` implements `textDocument/formatting`, using the same formatter as
+`ahoy-bin -format`. Zed's `editor:format` command (`Alt+Shift+F` by default)
+uses it. `formatter: "auto"` can silently skip languages with no Prettier
+parser, so pinning Ahoy to the language server is the reliable setting:
+
+```json
+{
+  "languages": {
+    "Ahoy": {
+      "formatter": {
+        "language_server": {
+          "name": "ahoy-lsp"
+        }
+      },
+      "format_on_save": "off",
+      "tab_size": 2,
+      "hard_tabs": false
+    }
+  }
+}
+```
+
+Set `format_on_save` to `"on"` to format on save as well.
+
 ## Language-Specific Settings
 
 Configure editor behavior for Ahoy files:
