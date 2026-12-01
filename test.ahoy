@@ -2,13 +2,13 @@
 ? This file demonstrates syntax highlighting
 
 
-@ test_fun2 :: |a:int|:
+@ test_fun2 |a:int| do
 	ahoy |""|
 $
 
 alias my_int: int
 
-@ test_fun3 |a:int| void:
+@ test_fun3 |a:int| void do
 	ahoy |"",a|;
 	? switch day_of_week on
 	? 	"Monday" : print|"Start of the week"|
@@ -53,7 +53,7 @@ alias my_int: int
 		on "Saturday" : returns_two_things	|| ? should give linting error expected type string as return
 		_: "mid week"
 	$
-	day_of_week_message3,day_number :(string, int) = switch day_of_week:
+	day_of_week_message3:string, day_number:int := switch day_of_week:
 		on "Monday" : "Start of the week",1
 		on "Sarturday" : "Start of the week" ,2? expected return values (string,int) got (int,string)
 		on "Tuesday" : "Start of the week",32 ? expected two return values (string,int) got 1
@@ -62,11 +62,11 @@ alias my_int: int
 	$
 $
 
-@ my_func :: ||infer:
+@ my_func ||infer do
 			return 1, 2, "three"
 $
-one1 , two1, three1 : my_func||  ? Unpacks the returned tuple into variables
-one, two, three : (int, int, string) = my_func||  ? Unpacks the returned tuple into variables
+one1, two1, three1 := my_func||  ? Unpacks the returned tuple into variables
+one, two, three := (int, int, string) = my_func||  ? Unpacks the returned tuple into variables
 
 four	:4
 ? one , two: three, four   ? tuple assignment swapping values one now contains 3 two contains 4
@@ -74,10 +74,10 @@ four	:4
 print|f"One: {one}, Two: {two}, Three: {three}\n"|
 
 
-@ returns_string :: || int:
+@ returns_string || int do
 	return 23
 $
-@ returns_two_things :: || string, string:
+@ returns_two_things || 2*string do
 	return "hello","world"
 $
 
@@ -136,7 +136,7 @@ BONK::"bonk"
 
 
 
-@ example_function :: |a:int| infer:
+@ example_function |a:int| infer do
 	print|a|
 	return a
 $
