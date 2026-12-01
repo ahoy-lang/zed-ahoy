@@ -1,14 +1,14 @@
 [
   {
     "label": "Run File",
-    "command": "ahoy",
-    "args": ["$ZED_FILE"],
-    "tags": ["ahoy-program"]
+    "command": "ahoy-bin",
+    "args": ["-f", "$ZED_FILE", "-r"],
+    "tags": ["ahoy-program", "ahoy-script"]
   },
   {
     "label": "Compile File",
-    "command": "ahoy",
-    "args": ["-c", "$ZED_FILE"],
-    "tags": ["ahoy-program"]
+    "command": "ahoy-bin",
+    "args": ["-f", "$ZED_FILE"],
+    "tags": ["ahoy-program", "ahoy-script"]
   }
 ]
