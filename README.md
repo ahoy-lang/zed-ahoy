@@ -22,8 +22,11 @@ This extension adds support for the Ahoy programming language to the [Zed editor
 - **Vim Text Objects**: Function/type/comment text objects for Vim-mode motions
 - **Screen Sharing Redactions**: Literal values in declarations and object pairs are redacted
 
-A function-level run button runs the whole file: Ahoy has no per-function entry
-point, so the `ahoy-function` task uses the same `ahoy-bin -f ... -r` command.
+A function-level run button calls that function directly: the runnable captures
+the function name and the task passes it as `ahoy-bin -f ... -call <name> -r`.
+The compiler synthesizes a temporary `main` that calls the function, so the
+file's own `main` and top-level statements are not executed. Functions with
+required parameters cannot be run this way; the compiler reports that clearly.
 
 ## Debugging
 

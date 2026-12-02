@@ -2,13 +2,40 @@
   {
     "label": "Run File",
     "command": "ahoy-bin",
-    "args": ["-f", "$ZED_FILE", "-r"],
-    "tags": ["ahoy-program", "ahoy-script", "ahoy-function"]
+    "args": [
+      "-f",
+      "$ZED_FILE",
+      "-r"
+    ],
+    "tags": [
+      "ahoy-program",
+      "ahoy-script"
+    ]
   },
   {
     "label": "Compile File",
     "command": "ahoy-bin",
-    "args": ["-f", "$ZED_FILE"],
-    "tags": ["ahoy-program", "ahoy-script", "ahoy-function"]
+    "args": [
+      "-f",
+      "$ZED_FILE"
+    ],
+    "tags": [
+      "ahoy-program",
+      "ahoy-script"
+    ]
+  },
+  {
+    "label": "Run Function",
+    "command": "ahoy-bin",
+    "args": [
+      "-f",
+      "$ZED_FILE",
+      "-call",
+      "$ZED_CUSTOM_function_name",
+      "-r"
+    ],
+    "tags": [
+      "ahoy-function"
+    ]
   }
 ]

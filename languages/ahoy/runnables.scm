@@ -13,12 +13,8 @@
  (#not-match? @run "^program ")
  (#set! tag ahoy-script))
 
-; Function declarations. Ahoy has no per-function entry point, so the run
-; button compiles and runs the enclosing file via the `ahoy-function` task.
+; Function declarations. The name capture becomes $ZED_CUSTOM_function_name,
+; which the ahoy-function task passes to `ahoy-bin -call`.
 ((function_declaration
-  name: (identifier) @run)
-(#set! tag ahoy-function))
-
-((function_declaration
-  method_name: (identifier) @run)
+  name: (identifier) @run @function_name)
 (#set! tag ahoy-function))
