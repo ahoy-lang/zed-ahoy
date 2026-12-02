@@ -32,6 +32,10 @@ also pick **GDB** (GDB 14.1+ is required by Zed).
 
 Notes:
 
+- The generated runtime C is mapped to a synthetic `<ahoy-generated>` file, and
+  the CodeLLDB config tells LLDB to skip Ahoy's runtime helpers and system
+  libraries when stepping. Stepping should stay on `.ahoy` lines; if it does
+  land in generated startup code, use "step over" instead of "step into".
 - The compiler currently produces the executable only when `-r` is present, so
   the build step runs the program once before the debug session starts.
 - Alternatively, add an adapter-specific config to your project's

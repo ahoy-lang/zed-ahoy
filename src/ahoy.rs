@@ -194,7 +194,7 @@ impl zed::Extension for AhoyExtension {
         if !SUPPORTED_ADAPTERS.contains(&config.adapter.as_str()) {
             return Err(format!("unsupported debug adapter: {}", config.adapter));
         }
-        let configuration = match config.request {
+        let mut configuration = match config.request {
             DebugRequest::Launch(launch) => json!({
                 "request": "launch",
                 "program": launch.program,
@@ -207,6 +207,16 @@ impl zed::Extension for AhoyExtension {
                 "processId": attach.process_id,
             }),
         };
+        if config.adapter == "CodeLLDB" {
+            // Ahoy compiles to C, and the executable also contains the
+            // generated runtime and libc. Without these LLDB settings,
+            // "step into" walks those instead of the Ahoy source.
+            configuration["sourceLanguages"] = json!(["c"]);
+            configuration["initCommands"] = json!([
+                "settings set target.process.thread.step-avoid-regexp '^ahoy_|^__GI_|^__libc_|^malloc$|^free$|^printf$|^srand$|^time$'",
+                "settings set target.process.thread.step-avoid-libraries libc:libm:libpthread:libdl:ld-linux"
+            ]);
+        }
         Ok(DebugScenario {
             label: config.label,
             adapter: config.adapter,
@@ -432,6 +442,32 @@ mod tests {
         assert_eq!(config["program"], "/work/output/game");
         assert_eq!(config["args"][0], "--verbose");
         assert_eq!(config["env"]["MODE"], "test");
+        assert_eq!(config["sourceLanguages"][0], "c");
+        assert!(config["initCommands"][0]
+            .as_str()
+            .unwrap()
+            .contains("step-avoid-regexp"));
+    }
+
+    #[test]
+    fn gdb_config_has_no_lldb_only_settings() {
+        let mut ext = AhoyExtension::new();
+        let scenario = ext
+            .dap_config_to_scenario(DebugConfig {
+                label: "Debug game".to_string(),
+                adapter: "GDB".to_string(),
+                request: DebugRequest::Launch(LaunchRequest {
+                    program: "/work/output/game".to_string(),
+                    cwd: Some("/work".to_string()),
+                    args: Vec::new(),
+                    envs: Vec::new(),
+                }),
+                stop_on_entry: None,
+            })
+            .unwrap();
+        let config: serde_json::Value = serde_json::from_str(&scenario.config).unwrap();
+        assert!(config.get("initCommands").is_none());
+        assert!(config.get("sourceLanguages").is_none());
     }
 
     #[test]
