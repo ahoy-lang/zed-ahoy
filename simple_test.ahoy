@@ -12,7 +12,7 @@ name: "Alice"
 is_active: true
 
 ? Test 3: If statement
-if age > 18 then
+when age > 18 then
     ahoy "Adult"
 else
     ahoy "Minor"
