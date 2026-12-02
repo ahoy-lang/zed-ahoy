@@ -25,8 +25,8 @@ This guide provides step-by-step instructions for testing the Ahoy Language Serv
 3. **Install Zed extension:**
    ```bash
    cd zed-ahoy
-   cargo build --target wasm32-wasip1 --release
-   cp target/wasm32-wasip1/release/ahoy.wasm extension.wasm
+   cargo build --target wasm32-wasip2 --release
+   cp target/wasm32-wasip2/release/ahoy.wasm extension.wasm
    ./install_to_zed.sh
    ```
 
@@ -357,8 +357,8 @@ LSP connection error
 3. **Rebuild:**
    ```bash
    cargo clean
-   cargo build --target wasm32-wasip1 --release
-   cp target/wasm32-wasip1/release/ahoy.wasm extension.wasm
+   cargo build --target wasm32-wasip2 --release
+   cp target/wasm32-wasip2/release/ahoy.wasm extension.wasm
    ```
 
 ## Success Criteria

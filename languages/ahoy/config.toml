@@ -4,6 +4,7 @@ path_suffixes = ["ahoy"]
 line_comments = ["? "]
 autoclose_before = ";:.,=}])>"
 language_servers = ["ahoy-lsp"]
+debuggers = ["CodeLLDB", "GDB"]
 brackets = [
     { start = "{", end = "}", close = true, newline = true },
     { start = "[", end = "]", close = true, newline = true },

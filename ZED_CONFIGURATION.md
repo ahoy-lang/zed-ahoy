@@ -159,7 +159,7 @@ If Zed doesn't automatically recognize `.ahoy` files, add this:
 
 3. **Check for build errors:**
    ```bash
-   cargo build --target wasm32-wasip1 --release
+   cargo build --target wasm32-wasip2 --release
    ```
 
 ### Features Not Working
@@ -324,8 +324,8 @@ After updating the LSP server or extension:
 2. **Update extension:**
    ```bash
    cd zed-ahoy
-   cargo build --target wasm32-wasip1 --release
-   cp target/wasm32-wasip1/release/ahoy.wasm extension.wasm
+   cargo build --target wasm32-wasip2 --release
+   cp target/wasm32-wasip2/release/ahoy.wasm extension.wasm
    ./install_to_zed.sh
    ```
 

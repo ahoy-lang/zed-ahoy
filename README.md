@@ -16,6 +16,42 @@ This extension adds support for the Ahoy programming language to the [Zed editor
 - **Bracket Matching**: Automatic bracket, brace, and parenthesis matching
 - **Indentation**: Smart indentation support
 - **Formatting**: `editor:format` / `Alt+Shift+F` formats the document with the same formatter as `ahoy-bin -format`
+- **Debugging**: Breakpoints, stepping and variable inspection for `.ahoy` files via Zed's built-in CodeLLDB / GDB adapters
+
+## Debugging
+
+The compiler's `-debug-info` flag builds with gcc/clang `-g -O0` and emits DWARF
+line tables that point at the original `.ahoy` source, so a breakpoint set in an
+Ahoy buffer resolves to the generated executable.
+
+Open an `.ahoy` file and run `debugger: start` (`F4`), or click the run button
+next to `program` / a top-level statement. The extension's debug locator turns
+the **Run File** task into a debug scenario: it adds `-debug-info` to the build,
+then launches the resulting binary. CodeLLDB is preferred; on Linux you can
+also pick **GDB** (GDB 14.1+ is required by Zed).
+
+Notes:
+
+- The compiler currently produces the executable only when `-r` is present, so
+  the build step runs the program once before the debug session starts.
+- Alternatively, add an adapter-specific config to your project's
+  `.zed/debug.json`:
+
+```json
+[
+  {
+    "label": "Debug Ahoy file",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/output/$ZED_STEM",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": {
+      "command": "ahoy-bin",
+      "args": ["-f", "$ZED_FILE", "-debug-info", "-r"]
+    }
+  }
+]
+```
 
 ## Formatting
 
@@ -43,7 +79,7 @@ cd /path/to/zed-ahoy
 ```
 
 This will:
-1. Build the extension for wasm32-wasip1
+1. Build the extension for wasm32-wasip2
 2. Install it to `~/.local/share/zed/extensions/installed/ahoy`
 3. Check if ahoy-lsp is installed
 
@@ -78,7 +114,7 @@ ahoy-lsp --version
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 
 # Add wasm target
-rustup target add wasm32-wasip1
+rustup target add wasm32-wasip2
 ```
 
 ## Manual Installation
@@ -89,8 +125,8 @@ If the script doesn't work, follow these steps:
 
 ```bash
 cd zed-ahoy
-cargo build --release --target wasm32-wasip1
-cp target/wasm32-wasip1/release/ahoy.wasm extension.wasm
+cargo build --release --target wasm32-wasip2
+cp target/wasm32-wasip2/release/ahoy.wasm extension.wasm
 ```
 
 ### Install to Zed
@@ -198,16 +234,16 @@ This means tree-sitter is working but the language server isn't connected.
 
 ### Extension not loading
 
-1. Make sure you have the wasm32-wasip1 target:
+1. Make sure you have the wasm32-wasip2 target:
    ```bash
-   rustup target add wasm32-wasip1
+   rustup target add wasm32-wasip2
    ```
 
 2. Rebuild:
    ```bash
    cargo clean
-   cargo build --release --target wasm32-wasip1
-   cp target/wasm32-wasip1/release/ahoy.wasm extension.wasm
+   cargo build --release --target wasm32-wasip2
+   cp target/wasm32-wasip2/release/ahoy.wasm extension.wasm
    ```
 
 3. Check the symlink exists:
@@ -226,8 +262,8 @@ See `LSP_DEBUG.md` for detailed debugging information.
 ### Building
 
 ```bash
-cargo build --release --target wasm32-wasip1
-cp target/wasm32-wasip1/release/ahoy.wasm extension.wasm
+cargo build --release --target wasm32-wasip2
+cp target/wasm32-wasip2/release/ahoy.wasm extension.wasm
 ```
 
 ### Testing Changes

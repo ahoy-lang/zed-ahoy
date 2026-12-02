@@ -1,17 +1,16 @@
 id = "ahoy"
 name = "Ahoy"
-version = "0.2.2"
+version = "0.3.0"
 schema_version = 1
 authors = ["Ahoy Contributors"]
 description = "Ahoy language support for Zed with LSP"
 repository = "https://github.com/ahoy-lang/zed-ahoy"
 
 [grammars.ahoy]
-# Local development: use the grammar checkout in this workspace so highlighting
-# always matches the compiler sources. For a published extension, replace this
-# with the GitHub repository and a pushed, pinned revision.
-repository = "file:///home/lee/Documents/ahoy-lang/tree-sitter-ahoy"
-rev = "b8278f2c0e057af8ddd7a3a2397745769be29188"
+repository = "https://github.com/ahoy-lang/tree-sitter-ahoy"
+rev = "c84eb80e77856423c192120baa541e886528fc18"
+
+[debug_locators.ahoy]
 
 [language_servers.ahoy-lsp]
 name = "Ahoy Language Server"

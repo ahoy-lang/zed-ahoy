@@ -35,7 +35,7 @@ zed-ahoy/
 ## Features Implemented
 
 ### ✅ Syntax Highlighting
-- Keywords: `if`, `then`, `else`, `elif`, `guard`, `loop`, `to`, `in`, `switch`, `on`, `fn`, `return`, `import`, `when`
+- Keywords: `if`, `then`, `else`, `elif`, `guard`, `loop`, `to`, `in`, `switch`, `on`, `fn`, `return`, `import`, `if`
 - Function declarations and calls
 - Built-in functions: `ahoy`, `print`
 - Types: `int`, `float`, `string`, `bool`, `dict`

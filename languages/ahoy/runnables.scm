@@ -12,9 +12,3 @@
   . (_) @run)
  (#not-match? @run "^program ")
  (#set! tag ahoy-script))
-
-; Function declarations - can be run individually
-((function_declaration
-  name: (identifier) @run
-)
-(#set! tag ahoy-function))

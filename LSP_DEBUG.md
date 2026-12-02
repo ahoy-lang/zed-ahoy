@@ -162,8 +162,8 @@ value: x
    ```bash
    cd zed-ahoy
    cargo clean
-   cargo build --release --target wasm32-wasip1
-   cp target/wasm32-wasip1/release/ahoy.wasm extension.wasm
+   cargo build --release --target wasm32-wasip2
+   cp target/wasm32-wasip2/release/ahoy.wasm extension.wasm
    ./install_to_zed.sh
    # Kill and restart Zed completely
    ```
@@ -233,9 +233,9 @@ Should output JSON response with server capabilities.
 cd zed-ahoy
 rm -rf target
 cargo clean
-rustup target add wasm32-wasip1
-cargo build --release --target wasm32-wasip1
-cp target/wasm32-wasip1/release/ahoy.wasm extension.wasm
+rustup target add wasm32-wasip2
+cargo build --release --target wasm32-wasip2
+cp target/wasm32-wasip2/release/ahoy.wasm extension.wasm
 rm -rf ~/.local/share/zed/extensions/installed/ahoy
 ./install_to_zed.sh
 # Completely quit and restart Zed (not just reload window)
@@ -314,8 +314,8 @@ echo "If all checks pass, restart Zed and open a .ahoy file"
    
    # Reinstall extension
    cd ../../zed-ahoy
-   cargo build --release --target wasm32-wasip1
-   cp target/wasm32-wasip1/release/ahoy.wasm extension.wasm
+   cargo build --release --target wasm32-wasip2
+   cp target/wasm32-wasip2/release/ahoy.wasm extension.wasm
    ./install_to_zed.sh
    
    # Completely quit Zed (killall zed)
