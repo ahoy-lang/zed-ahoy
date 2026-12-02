@@ -244,20 +244,16 @@ impl zed::Extension for AhoyExtension {
         }
         let stem = stem_of(source);
 
-        // Reuse the user's Run File task but add the debug build flags. The
-        // compiler currently builds the executable only when `-r` is present,
-        // so the build step runs the program once before the debug session.
+        // Reuse the user's Run File task but make it a debug build. `-no-run`
+        // compiles the executable without launching it, which matters for
+        // large programs (Bell) that are slow or interactive to start.
         let mut template = build_task;
+        template.args.retain(|arg| arg != "-r");
         if !template.args.iter().any(|arg| arg == "-debug-info") {
-            let insert_at = template
-                .args
-                .iter()
-                .position(|arg| arg == "-r")
-                .unwrap_or(template.args.len());
-            template.args.insert(insert_at, "-debug-info".to_string());
+            template.args.push("-debug-info".to_string());
         }
-        if !template.args.iter().any(|arg| arg == "-r") {
-            template.args.push("-r".to_string());
+        if !template.args.iter().any(|arg| arg == "-no-run") {
+            template.args.push("-no-run".to_string());
         }
         template.label = format!("Build {stem} (debug info)");
 
@@ -365,7 +361,8 @@ mod tests {
         };
         assert_eq!(payload.locator_name.as_deref(), Some("ahoy"));
         assert!(payload.template.args.iter().any(|arg| arg == "-debug-info"));
-        assert!(payload.template.args.iter().any(|arg| arg == "-r"));
+        assert!(payload.template.args.iter().any(|arg| arg == "-no-run"));
+        assert!(!payload.template.args.iter().any(|arg| arg == "-r"));
     }
 
     #[test]

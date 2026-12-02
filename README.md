@@ -12,11 +12,18 @@ This extension adds support for the Ahoy programming language to the [Zed editor
   - Hover information (type info and documentation)
   - Document outline (Ctrl+Shift+O)
   - Code actions / Quick fixes (Ctrl+.)
+  - Semantic token highlighting (enable `"semantic_tokens": "combined"` in Zed settings)
+- **Run Buttons**: Run the program from `program` declarations, top-level scripts, or function declarations
 - **Code Folding**: Fold functions, loops, conditionals, and other blocks
 - **Bracket Matching**: Automatic bracket, brace, and parenthesis matching
 - **Indentation**: Smart indentation support
 - **Formatting**: `editor:format` / `Alt+Shift+F` formats the document with the same formatter as `ahoy-bin -format`
 - **Debugging**: Breakpoints, stepping and variable inspection for `.ahoy` files via Zed's built-in CodeLLDB / GDB adapters
+- **Vim Text Objects**: Function/type/comment text objects for Vim-mode motions
+- **Screen Sharing Redactions**: Literal values in declarations and object pairs are redacted
+
+A function-level run button runs the whole file: Ahoy has no per-function entry
+point, so the `ahoy-function` task uses the same `ahoy-bin -f ... -r` command.
 
 ## Debugging
 
@@ -38,8 +45,13 @@ Notes:
   previous Ahoy line so they don't create extra stepping stops, so the
   debugger's highlighted line and the line recorded for crash reports agree
   on every `.ahoy` statement.
-- The compiler currently produces the executable only when `-r` is present, so
-  the build step runs the program once before the debug session starts.
+- The build step uses `ahoy-bin -no-run`, so the program is not launched before
+  the debugger attaches. This keeps large projects such as Bell fast to start
+  and avoids running interactive programs twice.
+- Debug builds require gcc or clang. TCC 0.9.27 only emits STABS debug info,
+  which CodeLLDB (LLDB) does not read, so TCC cannot provide source-level
+  breakpoints for the Zed debugger. `ahoy-sea-compiler` does not emit DWARF
+  either (it is listed as a future enhancement in its README).
 - Alternatively, add an adapter-specific config to your project's
   `.zed/debug.json`:
 
@@ -53,7 +65,7 @@ Notes:
     "cwd": "$ZED_WORKTREE_ROOT",
     "build": {
       "command": "ahoy-bin",
-      "args": ["-f", "$ZED_FILE", "-debug-info", "-r"]
+      "args": ["-f", "$ZED_FILE", "-debug-info", "-no-run"]
     }
   }
 ]

@@ -3,12 +3,12 @@
     "label": "Run File",
     "command": "ahoy-bin",
     "args": ["-f", "$ZED_FILE", "-r"],
-    "tags": ["ahoy-program", "ahoy-script"]
+    "tags": ["ahoy-program", "ahoy-script", "ahoy-function"]
   },
   {
     "label": "Compile File",
     "command": "ahoy-bin",
     "args": ["-f", "$ZED_FILE"],
-    "tags": ["ahoy-program", "ahoy-script"]
+    "tags": ["ahoy-program", "ahoy-script", "ahoy-function"]
   }
 ]
