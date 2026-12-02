@@ -55,6 +55,25 @@ Notes:
   which CodeLLDB (LLDB) does not read, so TCC cannot provide source-level
   breakpoints for the Zed debugger. `ahoy-sea-compiler` does not emit DWARF
   either (it is listed as a future enhancement in its README).
+- Zed scrolls to and highlights the active debug line, but it deliberately
+  leaves your text cursor where you put it. There is no Zed setting or
+  extension API that makes the cursor follow the debugger (checked in Zed
+  1.30.x). To make the two visually distinct, override the debug-line colors:
+
+```json
+{
+  "theme_overrides": {
+    "One Dark": {
+      "editor.debugger_active_line.background": "#3a2d5c",
+      "debugger.accent": "#ffcc66"
+    }
+  }
+}
+```
+
+  Clicking the active frame in the debug panel's call stack jumps to that
+  source location, and `debugger: run to cursor` makes execution catch up to
+  where your cursor already is.
 - Alternatively, add an adapter-specific config to your project's
   `.zed/debug.json`:
 
