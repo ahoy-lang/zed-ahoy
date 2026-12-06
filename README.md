@@ -129,7 +129,9 @@ Then restart Zed and open any `.ahoy` file!
 
 ### 1. Install ahoy-lsp (Language Server)
 
-The LSP provides all the smart IDE features. Install it first:
+The LSP provides all the smart IDE features. Install it first, either from
+the [ahoy-lsp release](https://github.com/ahoy-lang/ahoy-lsp/releases) or
+from a checkout:
 
 ```bash
 cd ../ahoy-lsp
@@ -215,7 +217,7 @@ This file contains examples of:
    ```bash
    which ahoy-lsp
    ```
-   If not found, install it from `../ahoy/lsp/`
+   If not found, install it from the `ahoy-lsp` repository or release
 
 2. **Check Zed logs:**
    ```bash
@@ -295,6 +297,12 @@ This means tree-sitter is working but the language server isn't connected.
 
 The extension recognizes files with the `.ahoy` extension.
 
+## Release
+
+Extension version 0.3.0. Releases use the shared Ahoy dev tag scheme
+(`dev-YYYY-MM`, with letter suffixes for same-month fixes); `dev-2026-12` is
+the current tag and pins the matching `tree-sitter-ahoy` revision.
+
 ## Development
 
 See `LSP_DEBUG.md` for detailed debugging information.
@@ -318,8 +326,10 @@ After making changes:
 
 - `LSP_DEBUG.md` - Comprehensive LSP troubleshooting guide
 - `simple_test.ahoy` - Test file for LSP features
-- `../ahoy/LSP_QUICKSTART.md` - Quick start guide for LSP
-- `../ahoy/LSP_SETUP.md` - Full LSP setup guide
+- [ahoy-lsp README](https://github.com/ahoy-lang/ahoy-lsp#readme) - server
+  features, build and editor setup
+- [tree-sitter-ahoy](https://github.com/ahoy-lang/tree-sitter-ahoy) - grammar
+  pinned by `extension.toml`
 
 ## Contributing
 

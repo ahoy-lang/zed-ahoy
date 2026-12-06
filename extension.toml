@@ -8,7 +8,7 @@ repository = "https://github.com/ahoy-lang/zed-ahoy"
 
 [grammars.ahoy]
 repository = "https://github.com/ahoy-lang/tree-sitter-ahoy"
-rev = "c84eb80e77856423c192120baa541e886528fc18"
+rev = "d7b1a43f71ace349723765e76e1fb3084e5d72d2"
 
 [debug_locators.ahoy]
 
