@@ -300,7 +300,7 @@ The extension recognizes files with the `.ahoy` extension.
 ## Release
 
 Extension version 0.3.0. Releases use the shared Ahoy dev tag scheme
-(`dev-YYYY-MM`, with letter suffixes for same-month fixes); `dev-2026-12` is
+(`dev-YYYY-MM`, with letter suffixes for same-month fixes); `dev-2027-01` is
 the current tag and pins the matching `tree-sitter-ahoy` revision.
 
 ## Development
